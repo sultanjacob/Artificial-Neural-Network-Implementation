@@ -1,48 +1,57 @@
-# 🏦 Customer Churn Prediction using Artificial Neural Networks (ANN)
+# 🚢 Titanic Survival Prediction using Artificial Neural Networks (ANN)
 
-This project demonstrates how to build, train, and evaluate a deep learning model to predict customer churn. Using a standard **Artificial Neural Network (ANN)**, the system analyzes customer demographic and financial data to classify whether a customer will leave the bank (Exit) or stay.
+This project applies Deep Learning techniques to one of the most famous datasets in data science: **The Titanic**. Using an **Artificial Neural Network (ANN)**, the model learns complex patterns from passenger data to predict who survived the shipwreck and who did not.
 
 ## 📌 Project Overview
-Customer churn is a critical metric for businesses. This project solves a **binary classification problem**:
-* **Input:** Customer data (Credit Score, Geography, Age, Balance, etc.).
-* **Output:** Probability of the customer exiting (1 = Churn, 0 = Stay).
-* **Model:** A multi-layer Feed-Forward Neural Network (Deep Learning).
+The sinking of the Titanic is a classic binary classification problem.
+* **Goal:** Predict whether a passenger survived (1) or died (0).
+* **Input Data:** Passenger demographics and travel details (Class, Sex, Age, Fare, etc.).
+* **Model:** A Feed-Forward Neural Network built with Keras/TensorFlow.
 
 ## 📂 Dataset
-The project uses a **Churn Modelling Dataset** (`Churn_Modelling.csv`).
-* **Features:** Credit Score, Geography, Gender, Age, Tenure, Balance, Number of Products, Has Credit Card, Is Active Member, Estimated Salary.
-* **Target:** `Exited` (Binary: 0 or 1).
-* **Preprocessing:**
-    * **Label Encoding:** Converts categorical gender data (Male/Female) to numbers.
-    * **One-Hot Encoding:** Converts categorical geography data (France, Spain, Germany) into binary columns.
-    * **Feature Scaling:** Uses `StandardScaler` to normalize all numerical inputs for efficient network training.
+The data is based on the standard [Kaggle Titanic Dataset](https://www.kaggle.com/c/titanic).
+
+**Key Features Used:**
+* `Pclass`: Ticket class (1st, 2nd, 3rd) - Proxy for socio-economic status.
+* `Sex`: Gender of the passenger.
+* `Age`: Age in years.
+* `SibSp` / `Parch`: Number of siblings/spouses or parents/children aboard.
+* `Fare`: Amount paid for the ticket.
+* `Embarked`: Port of Embarkation (C = Cherbourg, Q = Queenstown, S = Southampton).
+
+**Preprocessing Steps:**
+1.  **Handling Missing Data:** Filling gaps in `Age` (often using mean/median) and `Embarked`.
+2.  **Categorical Encoding:** Converting `Sex` (Male/Female) and `Embarked` into numerical values using Label Encoding or One-Hot Encoding.
+3.  **Feature Scaling:** Applying `StandardScaler` to normalize numerical ranges (like `Age` and `Fare`) for faster neural network convergence.
 
 ## 🧠 Model Architecture
-The Neural Network is built using **TensorFlow/Keras** with the following structure:
-1.  **Input Layer:** Accepts the preprocessed feature vector.
-2.  **Hidden Layer 1:** 6 Neurons, `ReLU` activation function (Dense layer).
-3.  **Hidden Layer 2:** 6 Neurons, `ReLU` activation function (Deep layer for complex pattern learning).
-4.  **Output Layer:** 1 Neuron, `Sigmoid` activation function (Outputs a probability between 0 and 1).
+The Neural Network is constructed using **TensorFlow/Keras**:
 
-**Compilation:**
-* **Optimizer:** Adam (Adaptive Moment Estimation).
-* **Loss Function:** Binary Crossentropy.
-* **Metrics:** Accuracy.
+1.  **Input Layer:** Receives the processed feature vector.
+2.  **Hidden Layers:**
+    * **Dense Layer 1:** Activated by `ReLU` to capture non-linear relationships.
+    * **Dense Layer 2:** Additional `ReLU` layer for deeper pattern recognition.
+3.  **Output Layer:**
+    * **1 Neuron** with `Sigmoid` activation.
+    * **Output:** A probability score between 0 and 1 (e.g., > 0.5 = Survived).
 
-## 📊 Performance
-The model was trained over **100 epochs** with a batch size of 32.
-* **Test Set Accuracy:** ~86% (0.8605)
-* **Confusion Matrix:** Shows the breakdown of True Positives, False Positives, True Negatives, and False Negatives.
-* **Single Prediction Test:** Includes a manual test case (e.g., predicting for a 40-year-old French male with a 600 credit score).
+**Training Configuration:**
+* **Optimizer:** Adam
+* **Loss Function:** Binary Crossentropy
+* **Metrics:** Accuracy
+
+## 📊 Results
+* **Training Accuracy:** The model learns from the training set over multiple epochs.
+* **Test/Validation Accuracy:** Evaluation on unseen data to ensure the model generalizes well and doesn't just memorize the passenger list (overfitting).
 
 ## 🚀 How to Run
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/YourUsername/ANN-Churn-Prediction.git](https://github.com/YourUsername/ANN-Churn-Prediction.git)
+    git clone [https://github.com/YourUsername/Titanic-ANN-Prediction.git](https://github.com/YourUsername/Titanic-ANN-Prediction.git)
     ```
 2.  **Install dependencies:**
     ```bash
-    pip install tensorflow pandas numpy scikit-learn
+    pip install tensorflow pandas numpy scikit-learn matplotlib seaborn
     ```
 3.  **Run the Notebook:**
     ```bash
